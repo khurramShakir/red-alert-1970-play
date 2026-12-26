@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1120" />
+    <meta name="description" content="1960s/70s South Asia Real-Time Strategy — Command Pakistan, India, China, Afghanistan, or Bangladesh." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Code Red: 1970" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest?v=2" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <title>Code Red: 1970 — South Asia Theater</title>
+    <script type="module" crossorigin src="./assets/index-Xn_S8qqX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-vhy6Guiw.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Main Menu / Campaign Select Overlay -->
+      <div id="menu-overlay" class="overlay">
+        <div class="menu-panel">
+          <div class="menu-header">
+            <div class="engine-switcher" title="Compare HTML5 2D Canvas vs PixiJS v8 WebGL/WebGPU side-by-side!">
+              <span class="engine-lbl">ENGINE:</span>
+              <button class="engine-btn" data-engine="canvas">HTML5 2D</button>
+              <button class="engine-btn active" data-engine="pixi">PixiJS WebGL</button>
+              <button id="btn-hd-packs" class="hd-packs-open-btn" title="Download truly unique High-Definition photorealistic structures per country (cached offline!)">⬇ HD PACKS</button>
+              <button id="btn-open-replay" class="hd-packs-open-btn" title="Watch last recorded battle or load a .cr1970.json Replay file">📼 REPLAYS</button>
+              <input id="replay-file-input" type="file" accept=".json" class="hidden" />
+            </div>
+            <div class="corner-action-btns">
+              <button id="btn-install-pwa" class="install-pwa-btn" title="Install Code Red: 1970 as an app on Android, iPad, Windows PC or Chromebook">📲 INSTALL APP</button>
+              <button id="btn-menu-fullscreen" class="fullscreen-corner-btn" title="Toggle Fullscreen">⛶ FULLSCREEN</button>
+              <button id="btn-exit-app" class="exit-app-btn hidden" title="Exit App / Fullscreen">✕ EXIT</button>
+            </div>
+            <div class="title-badge">TACTICAL REAL-TIME STRATEGY // 1965–1975</div>
+            <h1>CODE RED: <span class="accent">1970</span></h1>
+            <p class="subtitle">SOUTH ASIA THEATER — TACTICAL COMMAND</p>
+            <!-- Global Main Country Selector (Pick ANY Country as Your Lead Nation!) -->
+            <div class="main-nation-bar">
+              <span class="nation-bar-lbl">MAIN COUNTRY:</span>
+              <div id="main-nation-picker" class="main-nation-pills"></div>
+            </div>
+            <div id="main-nation-doctrine" class="nation-doctrine-strip"></div>
+          </div>
+
+          <div class="menu-tabs">
+            <button class="tab-btn active" data-menu-tab="campaign">CAMPAIGN (9 MISSIONS • 1965 &amp; 1971)</button>
+            <button class="tab-btn training-tab-btn" data-menu-tab="training">🎓 TRAINING</button>
+            <button class="tab-btn" data-menu-tab="skirmish">SKIRMISH (OFFLINE)</button>
+            <button class="tab-btn" data-menu-tab="multiplayer">🌐 MULTIPLAYER (ONLINE)</button>
+            <button class="tab-btn" data-menu-tab="controls">CONTROLS &amp; GUIDE</button>
+          </div>
+
+          <div id="menu-tab-campaign" class="menu-tab-content active">
+            <div class="campaign-toolbar">
+              <div class="camp-view-toggle">
+                <button class="view-btn active" data-camp-view="map">🗺️ THEATER MAP (CLICK PIN TO PLAY)</button>
+                <button class="view-btn" data-camp-view="cards">📋 ALL 9 MISSIONS</button>
+              </div>
+              <div class="camp-diff-picker" title="Choose difficulty for all Campaign missions (Easy = 3-min peace, Harvester safe, slower AI)">
+                <span class="diff-lbl">LEVEL:</span>
+                <button class="cdiff-btn active" data-camp-diff="easy">EASY</button>
+                <button class="cdiff-btn" data-camp-diff="normal">NORMAL</button>
+                <button class="cdiff-btn" data-camp-diff="hard">HARD</button>
+              </div>
+              <label class="play-as-main-toggle" title="Command every operation using your chosen Main Country's unique buildings, camo & weapons!">
+                <input type="checkbox" id="chk-play-as-main" checked />
+                <span id="lbl-play-as-main">Command All Ops as PAKISTAN</span>
+              </label>
+              <label class="play-as-main-toggle corps-toggle-lbl" title="Enable ⭐ Corps HQ Rear Support (War Funds, Air Cover, Reinforcements). Disabled in Online Multiplayer.">
+                <input type="checkbox" id="chk-campaign-corps-hq" checked />
+                <span>⭐ Corps HQ Support</span>
+              </label>
+              <button id="btn-resume-save" class="resume-save-btn hidden">▶ RESUME SAVED BATTLE</button>
+            </div>
+            <div id="theater-map-view" class="theater-map-layout">
+              <div id="theater-map-board" class="theater-map-board">
+                <img
+                  class="theater-map-img"
+                  src="./maps/south_asia_theater.webp"
+                  alt="South Asia 1970s Vintage Yellow Paper War-Room Operations Map"
+                />
+                <svg class="theater-svg" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <defs>
+                    <filter id="aged-ink-print" x="-10%" y="-10%" width="120%" height="120%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="1970" result="noise" />
+                      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.45" xChannelSelector="R" yChannelSelector="G" result="warped" />
+                      <feGaussianBlur in="warped" stdDeviation="0.16" />
+                    </filter>
+                  </defs>
+                  <g filter="url(#aged-ink-print)">
+                    <text x="15" y="29" fill="rgba(82, 62, 34, 0.72)" font-size="3.0" font-family="Georgia, serif" font-weight="bold" letter-spacing="0.8">AFGHANISTAN</text>
+                    <text x="35.5" y="53" fill="rgba(74, 56, 30, 0.76)" font-size="3.2" font-family="Georgia, serif" font-weight="bold" letter-spacing="1.0">PAKISTAN</text>
+                    <text x="76" y="65" fill="rgba(80, 60, 32, 0.74)" font-size="3.9" font-family="Georgia, serif" font-weight="bold" letter-spacing="1.2">INDIA</text>
+                    <text x="100" y="19" fill="rgba(86, 64, 36, 0.70)" font-size="3.2" font-family="Georgia, serif" font-weight="bold" letter-spacing="0.8">HIMALAYAS / CHINA</text>
+                    <text x="118" y="68" fill="rgba(74, 56, 30, 0.72)" font-size="2.6" font-family="Georgia, serif" font-weight="bold" letter-spacing="0.6">EAST THEATER</text>
+                    <text x="10" y="79" fill="rgba(94, 84, 66, 0.66)" font-size="2.5" font-family="Georgia, serif" font-style="italic" letter-spacing="0.8">ARABIAN SEA</text>
+                    <text x="111" y="85" fill="rgba(94, 84, 66, 0.66)" font-size="2.4" font-family="Georgia, serif" font-style="italic" letter-spacing="0.7">BAY OF BENGAL</text>
+                  </g>
+                </svg>
+                <div id="theater-map-pins" class="theater-map-pins"></div>
+              </div>
+              <div id="theater-intel-panel" class="theater-intel-panel"></div>
+            </div>
+            <div id="campaign-list" class="campaign-grid hidden"></div>
+          </div>
+
+          <div id="menu-tab-training" class="menu-tab-content">
+            <div class="training-setup">
+              <div class="training-hero">
+                <div>
+                  <h3>🎓 COMMAND ACADEMY — GUIDED TRAINING</h3>
+                  <p>New to <b>Code Red: 1970</b> or want a stress-free practice ground? Learn every game mechanic step-by-step against a calm sparring outpost that never rushes you — with full <b>⭐ Corps HQ Support</b> ready whenever you want to experiment!</p>
+                </div>
+                <span class="training-badge">EXTREMELY EASY • GUIDED</span>
+              </div>
+
+              <div class="config-row config-row-3">
+                <div class="config-group">
+                  <label>YOUR COUNTRY (PRACTICE ARMY)</label>
+                  <select id="training-player-faction">
+                    <option value="pakistan" selected>🇵🇰 PAKISTAN — Armored Spearhead</option>
+                    <option value="india">🇮🇳 INDIA — Combined Arms</option>
+                    <option value="china">🇨🇳 CHINA — Highland Artillery</option>
+                    <option value="afghanistan">🇦🇫 AFGHANISTAN — Khyber Guerrilla</option>
+                    <option value="bangladesh">🇧🇩 BANGLADESH — Riverine Assault</option>
+                  </select>
+                </div>
+                <div class="config-group">
+                  <label>SPARRING OUTPOST COUNTRY</label>
+                  <select id="training-enemy-faction">
+                    <option value="india" selected>🇮🇳 INDIA (Sparring Outpost)</option>
+                    <option value="pakistan">🇵🇰 PAKISTAN (Sparring Outpost)</option>
+                    <option value="china">🇨🇳 CHINA (Sparring Outpost)</option>
+                    <option value="afghanistan">🇦🇫 AFGHANISTAN (Sparring Outpost)</option>
+                    <option value="bangladesh">🇧🇩 BANGLADESH (Sparring Outpost)</option>
+                  </select>
+                </div>
+                <div class="config-group">
+                  <label>TRAINING GAME PACE</label>
+                  <select id="training-speed-select">
+                    <option value="0.65" selected>0.65× Relaxed Pace (Recommended)</option>
+                    <option value="0.8">0.8× Standard Tactical Pace</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="training-syllabus-grid">
+                <div class="syllabus-card"><b>1. Economy &amp; Harvesters</b><span>Power Grid, Supply Refineries &amp; solo-only Harvester selection</span></div>
+                <div class="syllabus-card"><b>2. Infantry &amp; Engineer</b><span>Barracks, Rifle/RPG squads &amp; yellow hard-hat Oil Derrick capture</span></div>
+                <div class="syllabus-card"><b>3. Armor &amp; Defenses</b><span>War Factory, outward-facing defenses &amp; combat counters</span></div>
+                <div class="syllabus-card"><b>4. Corps HQ Reserves</b><span>Call Armored or Infantry columns marching from distant safe edge</span></div>
+                <div class="syllabus-card"><b>5. Air Cover &amp; Defense</b><span>Repel a small sparring probe with Stances or fighter Air Cover</span></div>
+                <div class="syllabus-card"><b>6. Combined-Arms Assault</b><span>Formations, Attack-Move, Alliances overview &amp; Final Exercise</span></div>
+              </div>
+
+              <button id="btn-start-training" class="primary-btn training-launch-btn">🎓 LAUNCH GUIDED TRAINING</button>
+            </div>
+          </div>
+
+          <div id="menu-tab-skirmish" class="menu-tab-content">
+            <div class="skirmish-config">
+              <div class="skirmish-top-bar">
+                <div class="skirmish-count-group">
+                  <label>PLAYERS (HUMANS + AI)</label>
+                  <div id="skirmish-player-count" class="skirmish-count-pills">
+                    <button class="pcount-btn active" data-pcount="2">2P (1v1)</button>
+                    <button class="pcount-btn" data-pcount="3">3P</button>
+                    <button class="pcount-btn" data-pcount="4">4P</button>
+                    <button class="pcount-btn" data-pcount="5">5P</button>
+                    <button class="pcount-btn" data-pcount="6">6P MASSIVE</button>
+                  </div>
+                </div>
+                <span class="skirmish-hint">Click any ● color dot to customize • Set independent Difficulty &amp; AI Brain (Math AI / Gemini / Claude / ChatGPT) per opponent!</span>
+              </div>
+              <div id="skirmish-llm-status" class="llm-status-strip">🤖 Math AI Ready • Checking local LLM relay (Gemini / Claude / ChatGPT)…</div>
+              <div id="skirmish-roster" class="skirmish-roster-grid"></div>
+              <div class="config-row config-row-4">
+                <div class="config-group">
+                  <label>MAP TERRAIN</label>
+                  <select id="skirmish-map-select">
+                    <option value="plains">Punjab Plains (Balanced)</option>
+                    <option value="mountains">Khyber Pass (Chokepoints)</option>
+                    <option value="delta">Bengal Delta (Rivers &amp; Bridges)</option>
+                    <option value="himalaya">Himalayan Frontier (Highland)</option>
+                  </select>
+                </div>
+                <div class="config-group">
+                  <label>MAP SIZE</label>
+                  <select id="skirmish-size-select">
+                    <option value="standard">Standard (64×48)</option>
+                    <option value="large" selected>Large (96×72)</option>
+                    <option value="huge">Huge (128×96)</option>
+                    <option value="massive">Massive (160×120)</option>
+                  </select>
+                </div>
+                <div class="config-group">
+                  <label>OPENING PEACE</label>
+                  <select id="skirmish-peace-select">
+                    <option value="0">None (Immediate War)</option>
+                    <option value="60">1 Minute (Fast)</option>
+                    <option value="120" selected>2 Minutes (Default)</option>
+                    <option value="180">3 Minutes (Relaxed)</option>
+                  </select>
+                </div>
+                <div class="config-group">
+                  <label>WEATHER</label>
+                  <select id="skirmish-weather-select">
+                    <option value="clear" selected>Clear Daylight</option>
+                    <option value="dusk">Golden Dusk</option>
+                    <option value="monsoon">Monsoon Storm</option>
+                  </select>
+                </div>
+                <div class="config-group">
+                  <label>STARTING CREDITS</label>
+                  <select id="skirmish-credits-select">
+                    <option value="5000">$5,000 (Standard)</option>
+                    <option value="10000" selected>$10,000 (Rich)</option>
+                    <option value="25000">$25,000 (War Chest)</option>
+                    <option value="50000">$50,000 (Mega War)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="config-row config-row-4 diplomacy-cfg-row">
+                <div class="config-group">
+                  <label>ALLIED SHARED VISION</label>
+                  <select id="skirmish-dip-vision">
+                    <option value="on" selected>YES — Share Fog &amp; Radar</option>
+                    <option value="off">NO — Separate Vision</option>
+                  </select>
+                </div>
+                <div class="config-group">
+                  <label>REVOKE WARNING</label>
+                  <select id="skirmish-dip-countdown">
+                    <option value="30">30 Seconds</option>
+                    <option value="45">45 Seconds</option>
+                    <option value="60" selected>60 Seconds (Default)</option>
+                    <option value="90">90 Seconds</option>
+                  </select>
+                </div>
+                <div class="config-group">
+                  <label>BREACH PENALTY</label>
+                  <select id="skirmish-dip-penalty">
+                    <option value="0">0% (Free)</option>
+                    <option value="0.15">15% of Credits</option>
+                    <option value="0.25" selected>25% of Credits (Default)</option>
+                    <option value="0.50">50% of Credits</option>
+                  </select>
+                </div>
+                <div class="config-group">
+                  <label>MAX ALLIANCE SIZE</label>
+                  <select id="skirmish-dip-cap">
+                    <option value="auto" selected>Balanced (Half Players)</option>
+                    <option value="0">Unlimited (Co-op)</option>
+                  </select>
+                </div>
+                <div class="config-group">
+                  <label>⭐ CORPS HQ SUPPORT</label>
+                  <select id="skirmish-corps-hq">
+                    <option value="on" selected>ENABLED (Default)</option>
+                    <option value="off">DISABLED (Hardcore)</option>
+                  </select>
+                </div>
+              </div>
+              <button id="btn-start-skirmish" class="primary-btn">DEPLOY TO BATTLEFIELD</button>
+            </div>
+          </div>
+
+          <div id="menu-tab-multiplayer" class="menu-tab-content">
+            <div class="mp-lobby">
+              <div class="mp-connect-bar">
+                <div class="config-group mp-name-group" style="flex:1;">
+                  <label>YOUR CALLSIGN</label>
+                  <input id="mp-player-name" type="text" maxlength="20" value="Commander" placeholder="Your Name" />
+                </div>
+                <button id="btn-mp-server-toggle" class="hud-btn mp-server-toggle-btn" title="Switch between live Cloudflare server and local LAN relay">⚙ Server: Cloudflare (Live) ▾</button>
+              </div>
+              <div id="mp-server-drawer" class="mp-server-drawer hidden">
+                <div class="config-group mp-url-group">
+                  <label>CUSTOM RELAY SERVER (CLOUDFLARE WSS:// OR LOCAL LAN WS://)</label>
+                  <input id="mp-relay-url" type="text" value="wss://code-red-1970-relay.khurram-shakir.workers.dev" placeholder="wss://code-red-1970-relay.khurram-shakir.workers.dev or ws://127.0.0.1:8787" />
+                </div>
+              </div>
+
+              <!-- 1-Tap Invite Landing Card (shown automatically when opening an invite link / QR code!) -->
+              <div id="mp-invite-card" class="mp-invite-card hidden">
+                <div class="mp-invite-head">
+                  <span class="mp-invite-pill">📡 PARTY INVITE</span>
+                  <h3 id="mp-invite-title">You're invited to Room ----</h3>
+                  <p>Enter your callsign above and tap below to join immediately — rooms auto-expand up to 6 players!</p>
+                </div>
+                <div class="mp-invite-actions">
+                  <button id="btn-mp-invite-join" class="primary-btn mp-invite-join-btn">🚀 JOIN ROOM NOW</button>
+                  <button id="btn-mp-invite-other" class="hud-btn">Or host / enter a different code</button>
+                </div>
+              </div>
+
+              <div id="mp-entry-panel" class="mp-entry-panel">
+                <div class="mp-entry-card">
+                  <h3>🛰️ HOST NEW ONLINE MATCH</h3>
+                  <p>Create a 2–6 player theater room (Humans + AI). Rooms auto-expand as friends join — share a link, 4-letter code, or instant QR code!</p>
+                  <button id="btn-mp-create" class="primary-btn">CREATE ROOM</button>
+                </div>
+                <div class="mp-entry-card">
+                  <h3>📡 JOIN BY ROOM CODE</h3>
+                  <p>Enter the 4-letter code from your host — or scan the host's QR code / tap their invite link.</p>
+                  <div class="mp-join-row">
+                    <input id="mp-room-code-input" type="text" maxlength="6" placeholder="E.G. K7M4" />
+                    <button id="btn-mp-join" class="primary-btn">JOIN ROOM</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="mp-status-bar" class="mp-status-bar hidden"></div>
+
+              <div id="mp-room-panel" class="mp-room-panel hidden">
+                <div class="mp-room-header">
+                  <div class="mp-room-invite-primary">
+                    <span class="mp-room-label">ROOM</span>
+                    <span id="mp-room-code-badge" class="mp-room-code-badge">----</span>
+                    <button id="btn-mp-copy-invite" class="mp-copy-invite-btn">📋 COPY INVITE LINK</button>
+                    <button id="btn-mp-show-qr" class="mp-qr-open-btn">📱 SHOW QR</button>
+                  </div>
+                  <div class="mp-room-meta-right">
+                    <button id="btn-mp-lock" class="hud-btn" title="When OPEN, late friends can auto-expand or drop into AI armies mid-match">🔓 OPEN</button>
+                    <span id="mp-obs-count-pill" class="mp-obs-pill hidden" title="Live spectators watching this room">👁️ 0 OBS</span>
+                    <span id="mp-conn-pill" class="mp-conn-pill">CONNECTED</span>
+                    <button id="btn-mp-leave" class="hud-btn danger-btn">LEAVE</button>
+                  </div>
+                </div>
+
+                <!-- Instant Offline QR Code Drawer for iPad / Phone Friends -->
+                <div id="mp-qr-panel" class="mp-qr-panel hidden">
+                  <div id="mp-qr-svg" class="mp-qr-svg"></div>
+                  <div class="mp-qr-info">
+                    <b id="mp-qr-heading">Scan with iPad or Phone Camera to Join!</b>
+                    <div id="mp-qr-url" class="mp-qr-url"></div>
+                    <button id="btn-mp-close-qr" class="hud-btn" style="align-self:flex-start;">✕ HIDE QR</button>
+                  </div>
+                </div>
+
+                <!-- Live 60-Second Open Launch Countdown Banner -->
+                <div id="mp-countdown-banner" class="mp-countdown-banner hidden">
+                  <span id="mp-countdown-text"></span>
+                  <button id="btn-mp-banner-cancel" class="hud-btn danger-btn mp-banner-cancel-btn hidden">✕ CANCEL LAUNCH</button>
+                </div>
+
+                <div class="skirmish-top-bar">
+                  <div class="skirmish-count-group">
+                    <label>PLAYERS (AUTO-EXPANDS UP TO 6P)</label>
+                    <div id="mp-player-count" class="skirmish-count-pills">
+                      <button class="pcount-btn mp-pcount-btn active" data-mp-pcount="2">2P</button>
+                      <button class="pcount-btn mp-pcount-btn" data-mp-pcount="3">3P</button>
+                      <button class="pcount-btn mp-pcount-btn" data-mp-pcount="4">4P</button>
+                      <button class="pcount-btn mp-pcount-btn" data-mp-pcount="5">5P</button>
+                      <button class="pcount-btn mp-pcount-btn" data-mp-pcount="6">6P</button>
+                    </div>
+                  </div>
+                  <span id="mp-role-hint" class="skirmish-hint">Host configures rules &amp; AI slots; each player picks their own country, color &amp; Team.</span>
+                </div>
+
+                <div id="mp-roster" class="skirmish-roster-grid"></div>
+
+                <!-- Crisp 1-Line Match Rules Summary for Non-Host Guests (hides 9 disabled dropdowns!) -->
+                <div id="mp-guest-summary" class="mp-guest-summary hidden"></div>
+
+                <div id="mp-host-settings">
+                  <div class="config-row config-row-4">
+                    <div class="config-group">
+                      <label>MAP TERRAIN</label>
+                      <select id="mp-map-select">
+                        <option value="plains">Punjab Plains (Balanced)</option>
+                        <option value="mountains">Khyber Pass (Chokepoints)</option>
+                        <option value="delta">Bengal Delta (Rivers)</option>
+                        <option value="himalaya">Himalayan Frontier</option>
+                      </select>
+                    </div>
+                    <div class="config-group">
+                      <label>MAP SIZE</label>
+                      <select id="mp-size-select">
+                        <option value="standard">Standard (64×48)</option>
+                        <option value="large" selected>Large (96×72)</option>
+                        <option value="huge">Huge (128×96)</option>
+                        <option value="massive">Massive (160×120)</option>
+                      </select>
+                    </div>
+                    <div class="config-group">
+                      <label>OPENING PEACE</label>
+                      <select id="mp-peace-select">
+                        <option value="0">None (Immediate War)</option>
+                        <option value="60">1 Minute (Fast)</option>
+                        <option value="120" selected>2 Minutes (Default)</option>
+                        <option value="180">3 Minutes (Relaxed)</option>
+                      </select>
+                    </div>
+                    <div class="config-group">
+                      <label>LOCKED GAME SPEED</label>
+                      <select id="mp-speed-select">
+                        <option value="0.65">0.65× (Tactical)</option>
+                        <option value="0.8" selected>0.8× (Balanced)</option>
+                        <option value="1">1.0× (Fast)</option>
+                      </select>
+                    </div>
+                    <div class="config-group">
+                      <label>STARTING CREDITS</label>
+                      <select id="mp-credits-select">
+                        <option value="5000">$5,000 (Standard)</option>
+                        <option value="10000" selected>$10,000 (Rich)</option>
+                        <option value="20000">$20,000 (War Chest)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="config-row config-row-4 diplomacy-cfg-row">
+                    <div class="config-group">
+                      <label>ALLIED SHARED VISION</label>
+                      <select id="mp-dip-vision">
+                        <option value="on" selected>YES — Share Fog &amp; Radar</option>
+                        <option value="off">NO — Separate Vision</option>
+                      </select>
+                    </div>
+                    <div class="config-group">
+                      <label>REVOKE WARNING</label>
+                      <select id="mp-dip-countdown">
+                        <option value="30">30 Seconds</option>
+                        <option value="45">45 Seconds</option>
+                        <option value="60" selected>60 Seconds (Default)</option>
+                        <option value="90">90 Seconds</option>
+                      </select>
+                    </div>
+                    <div class="config-group">
+                      <label>BREACH PENALTY</label>
+                      <select id="mp-dip-penalty">
+                        <option value="0">0% (Free)</option>
+                        <option value="0.15">15% of Credits</option>
+                        <option value="0.25" selected>25% of Credits (Default)</option>
+                        <option value="0.50">50% of Credits</option>
+                      </select>
+                    </div>
+                    <div class="config-group">
+                      <label>MAX ALLIANCE SIZE</label>
+                      <select id="mp-dip-cap">
+                        <option value="auto" selected>Balanced (Half Players)</option>
+                        <option value="0">Unlimited (Co-op)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Compact Lobby Chat -->
+                <div class="mp-chat-box">
+                  <div id="mp-chat-list" class="mp-chat-list"></div>
+                  <div class="mp-chat-input-row">
+                    <input id="mp-chat-input" type="text" maxlength="160" placeholder="Quick lobby chat (e.g. 'Join Team A with me!' or 'Wait 30s for Ali')…" />
+                    <button id="btn-mp-chat-send" class="hud-btn">SEND</button>
+                  </div>
+                </div>
+
+                <div class="mp-action-bar">
+                  <div class="mp-action-left">
+                    <span id="mp-ready-summary" class="mp-ready-summary">✓ 1 / 1 HUMAN READY</span>
+                    <button id="btn-mp-toggle-obs" class="hud-btn mp-obs-toggle-btn" title="Watch the match as a live Observer without taking a player seat">👁️ WATCH AS OBSERVER</button>
+                  </div>
+                  <div class="mp-action-right">
+                    <button id="btn-mp-ready" class="hud-btn mp-ready-btn">✓ MARK READY</button>
+                    <button id="btn-mp-start" class="primary-btn mp-start-btn">🚀 START MATCH</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="menu-tab-controls" class="menu-tab-content">
+            <div class="controls-grid">
+              <div class="ctrl-box">
+                <h3>BATTLEFIELD CONTROLS</h3>
+                <ul>
+                  <li><b>Left Click / Drag:</b> Select unit(s) or building</li>
+                  <li><b>Right Click:</b> Move, Attack enemy, or Harvest ore</li>
+                  <li><b>Q / E:</b> Select All Combat Units / Select Units on Screen</li>
+                  <li><b>G:</b> Attack-Move selected squad toward Enemy Base</li>
+                  <li><b>T + Left Click:</b> Attack-Move to exact point &nbsp;|&nbsp; <b>X:</b> Stop / Hold</li>
+                  <li><b>Ctrl + 1–9 / 1–9:</b> Save / Recall Squads &nbsp;|&nbsp; <b>Space:</b> Focus Squad</li>
+                  <li><b>WASD / Arrows:</b> Pan Camera &nbsp;|&nbsp; <b>Wheel / + / − / 0:</b> Zoom</li>
+                  <li><b>H:</b> Jump to HQ &nbsp;|&nbsp; <b>P:</b> Pause &nbsp;|&nbsp; <b>Esc:</b> Cancel</li>
+                </ul>
+              </div>
+              <div class="ctrl-box">
+                <h3>FIELD MANUAL &amp; CORPS HQ</h3>
+                <ul>
+                  <li><b>Combat Counters:</b> Riflemen beat Infantry • RPGs beat Tanks • Tanks crush Riflemen • Artillery shells Defenses.</li>
+                  <li><b>Harvesters:</b> Only selected when clicked alone — box-selecting your army never pulls Harvesters into battle.</li>
+                  <li><b>Combat Engineer:</b> Yellow hard-hat specialist repairs damaged buildings and captures neutral Oil Derricks.</li>
+                  <li><b>Outward Defenses:</b> Placed Bunkers, Pillboxes &amp; Turrets automatically aim outward away from your HQ.</li>
+                  <li><b>Alliances (3–6P &amp; Online):</b> Open <b>🤝 ALLY</b> to propose treaties, share vision, or revoke with a truce countdown.</li>
+                  <li><b>⭐ Corps HQ Support [F8 / `]:</b> Rear Command console (War Funds, Instant Build, Reveal Map, Ready Powers, <b>Air Cover</b> on attackers, &amp; marching <b>Reinforcement Columns</b>). Enabled by default in Single-Player; <b>always disabled in Online Multiplayer</b>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Host Launch Confirmation Modal (Start Immediately / 60s Countdown / Cancel) -->
+      <div id="mp-launch-modal" class="overlay hidden" style="z-index:83;">
+        <div class="launch-modal-panel">
+          <div class="hd-modal-head">
+            <div>
+              <h2>🚀 LAUNCH MATCH — ROOM <span id="launch-modal-code">----</span></h2>
+              <p>Choose how to deploy into the theater. You can cancel anytime during the countdown.</p>
+            </div>
+            <button id="btn-launch-modal-x" class="hud-btn">✕</button>
+          </div>
+          <div id="launch-modal-summary" class="launch-modal-summary"></div>
+          <div id="launch-modal-warn" class="launch-modal-warn hidden"></div>
+          <div class="launch-modal-choices">
+            <button id="btn-launch-modal-60s" class="launch-choice-btn choice-countdown">
+              <span class="choice-title">⏳ LAUNCH IN 60 SECONDS</span>
+              <span class="choice-sub">Starts an open 60s timer — friends can still join, pick countries &amp; teams (and you can cancel anytime)</span>
+            </button>
+            <button id="btn-launch-modal-now" class="launch-choice-btn choice-now">
+              <span class="choice-title">🚀 START IMMEDIATELY</span>
+              <span class="choice-sub">Deploy right now — if the room is 🔓 OPEN, late friends can still drop into AI armies mid-match</span>
+            </button>
+            <button id="btn-launch-modal-cancel" class="launch-choice-btn choice-cancel">
+              <span class="choice-title">✕ CANCEL</span>
+              <span class="choice-sub">Stay in the lobby and keep configuring</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mid-Game Drop-In AI Army Picker Modal (Open Online Rooms) -->
+      <div id="mp-dropin-modal" class="overlay hidden" style="z-index:82;">
+        <div class="dropin-panel">
+          <div class="hd-modal-head">
+            <div>
+              <h2>🎮 MATCH IN PROGRESS — ROOM <span id="dropin-room-code">----</span></h2>
+              <p>This room is <b>🔓 OPEN</b> for drop-in! Take command of an existing AI army right now, or join as a live Observer.</p>
+            </div>
+            <button id="btn-dropin-cancel" class="hud-btn">✕ CANCEL</button>
+          </div>
+          <div id="dropin-seat-list" class="dropin-seat-list"></div>
+          <div class="dropin-footer">
+            <span id="dropin-obs-meta" class="dropin-obs-meta">Live spectator mode lets you watch the full map or switch between player POVs.</span>
+            <button id="btn-dropin-observer" class="hud-btn dropin-obs-btn">👁️ WATCH AS OBSERVER</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Professional Battle Replay Library Modal (IndexedDB Auto-Save + Disk Import + 30-Day Cleanup) -->
+      <div id="replay-library-modal" class="overlay hidden" style="z-index:78;">
+        <div class="replay-lib-panel">
+          <div class="hd-modal-head">
+            <div>
+              <h2>📼 BATTLE REPLAY LIBRARY</h2>
+              <p>Every finished match is saved automatically in your browser (IndexedDB). Watch offline at 0.5×–8× with Fog POV, import saved .json files from disk, or pin ⭐ favorites to protect them from 30-day cleanup.</p>
+            </div>
+            <button id="btn-close-replay-lib" class="hud-btn">✕ CLOSE</button>
+          </div>
+          <div class="replay-lib-toolbar">
+            <button id="btn-lib-import" class="primary-btn small-btn" style="width:auto;padding:6px 12px;">📂 IMPORT .JSON FROM DISK</button>
+            <button id="btn-lib-prune" class="hud-btn" title="Delete all unpinned replays older than 30 days">🧹 DELETE &gt; 30 DAYS</button>
+            <label class="replay-lib-toggle" title="Automatically save every completed battle into this library">
+              <input type="checkbox" id="chk-lib-autosave" checked />
+              <span>Auto-Save All Games</span>
+            </label>
+            <label class="replay-lib-toggle" title="Automatically clean up unpinned replays older than 30 days on startup">
+              <input type="checkbox" id="chk-lib-autoprune" checked />
+              <span>Auto-Clean &gt; 30 Days</span>
+            </label>
+            <span id="replay-lib-stats" class="replay-lib-stats">0 Replays</span>
+          </div>
+          <div id="replay-lib-list" class="replay-lib-list"></div>
+        </div>
+      </div>
+
+      <!-- On-Demand HD Faction Art Packs Download Manager Modal -->
+      <div id="hd-packs-modal" class="overlay hidden" style="z-index:75;">
+        <div class="hd-modal-panel">
+          <div class="hd-modal-head">
+            <div>
+              <h2>⬇ HD FACTION ARCHITECTURE PACKS</h2>
+              <p>Download unique photorealistic 3D structures &amp; defenses per country. Stored offline in your browser — 0 KB added to initial load!</p>
+            </div>
+            <button id="btn-close-hd-packs" class="hud-btn">✕ CLOSE</button>
+          </div>
+          <div class="hd-modal-toolbar">
+            <label class="play-as-main-toggle">
+              <input type="checkbox" id="chk-hd-autostream" checked />
+              <span>Auto-download HD pack when launching a match with that country</span>
+            </label>
+            <button id="btn-hd-download-all" class="primary-btn small-btn" style="width:auto;padding:7px 14px;">⬇ DOWNLOAD ALL 6 PACKS (~845 KB)</button>
+          </div>
+          <div id="hd-packs-list" class="hd-packs-list"></div>
+        </div>
+      </div>
+
+      <!-- PWA Install Instructions Modal (iPad/iPhone Safari & Desktop fallback) -->
+      <div id="pwa-install-modal" class="overlay hidden" style="z-index:80;">
+        <div class="pwa-modal-panel">
+          <div class="pwa-modal-head">
+            <img src="./icons/icon-192.png" alt="Code Red: 1970 Icon" class="pwa-modal-icon" />
+            <div>
+              <h2>INSTALL CODE RED: 1970</h2>
+              <p>Fullscreen mode • Offline play • Auto-updates from GitHub</p>
+            </div>
+            <button id="btn-pwa-install-close" class="hud-btn">✕</button>
+          </div>
+          <div id="pwa-install-body" class="pwa-modal-body"></div>
+        </div>
+      </div>
+
+      <!-- In-Game HUD -->
+      <div id="game-shell" class="hidden">
+        <!-- Main Viewport -->
+        <div id="viewport-wrap">
+          <canvas id="game-canvas"></canvas>
+
+          <!-- Top Mission Bar -->
+          <div id="top-bar">
+            <div class="top-left">
+              <span id="hud-mission-name" class="mission-title">MISSION</span>
+              <span id="hud-faction-badge" class="faction-badge">FACTION</span>
+              <span id="hud-objective" class="objective-text">Objective</span>
+            </div>
+            <!-- Compact Live Resource Pill (shown on Mobile & Tablet touch screens, hidden on Desktop) -->
+            <div id="mobile-res-pill" class="mobile-res-pill">
+              <img id="mobile-flag" class="mobile-flag-img" alt="" />
+              <span id="mobile-credits" class="mobile-credits-txt">$0</span>
+              <span id="mobile-power" class="mobile-power-txt">⚡0/0</span>
+            </div>
+            <div class="top-right">
+              <span id="hud-net-pill" class="net-pill hidden" title="Online Lockstep Network Status">🌐 ----</span>
+              <span id="hud-peace-pill" class="peace-pill hidden" title="Safe base-building time before first AI attack wave">🕊️ 03:00</span>
+              <span id="hud-timer" class="mono-pill">00:00</span>
+              <div class="zoom-group" title="Zoom Battlefield (Mouse Wheel or +/-)">
+                <button id="btn-zoom-out" class="hud-btn">−</button>
+                <span id="hud-zoom-label" class="zoom-label">175%</span>
+                <button id="btn-zoom-in" class="hud-btn">+</button>
+              </div>
+              <button id="btn-speed-toggle" class="hud-btn speed-btn" title="Cycle Game Speed ([ / ] hotkeys)">0.8×</button>
+              <button id="btn-music-toggle" class="hud-btn" title="Toggle Synth Soundtrack">🎵 ON</button>
+              <button id="btn-sfx-toggle" class="hud-btn" title="Toggle Sound Effects">🔊 SFX</button>
+              <button id="btn-voice-toggle" class="hud-btn" title="Toggle Commander Voice">🎙️ EVA</button>
+              <button id="btn-hud-fullscreen" class="hud-btn" title="Toggle Fullscreen">⛶</button>
+              <button id="btn-perf-toggle" class="hud-btn" title="Toggle FPS / Engine Benchmark Overlay (F9)">FPS</button>
+              <button id="btn-staff-autopilot" class="hud-btn staff-btn" title="Toggle Tactical Staff Auto-Micro for your base (great for MCP Strategic General mode!)">🎖️ STAFF</button>
+              <button id="btn-hand-to-ai" class="hud-btn hand-ai-btn hidden" title="Hand your army over to AI command (or step back into Observer mode offline)">🤖 HAND TO AI</button>
+              <button id="btn-transcript" class="hud-btn" title="Open Strategic Battle Transcript &amp; LLM Reasoning Log">📜 LOG</button>
+              <button id="btn-diplomacy" class="hud-btn diplomacy-btn hidden" title="Diplomacy &amp; Alliances (Propose, Tribute, Revoke)">🤝 ALLY</button>
+              <button id="btn-save-match" class="hud-btn" title="Save Match Progress to Browser">SAVE</button>
+              <button id="btn-cheat-toggle" class="hud-btn cheat-btn" title="Open Corps HQ Rear Support Console (F8) — Disabled in Online Multiplayer">⭐ CORPS HQ <span class="key-hint">[F8]</span></button>
+              <button id="btn-pause" class="hud-btn" title="Tactical Pause — issue orders while paused! (P)">PAUSE</button>
+              <button id="btn-menu" class="hud-btn danger-btn">MENU</button>
+              <button id="btn-mobile-sidebar" class="hud-btn mobile-only-btn" title="Toggle Build Menu">BUILD</button>
+            </div>
+          </div>
+
+          <!-- Tactical Pause Banner (Orders remain active while paused!) -->
+          <div id="pause-banner" class="pause-banner hidden">⏸ TACTICAL PAUSE — YOU CAN SELECT UNITS, BUILD &amp; ISSUE ORDERS</div>
+
+          <!-- Live Alliance Breaking Truce Countdown Banner -->
+          <div id="truce-banner" class="truce-banner hidden"></div>
+
+          <!-- Observer / Replay Floating Controls Bar -->
+          <div id="observer-replay-bar" class="obs-replay-bar hidden">
+            <span id="obs-mode-badge" class="obs-mode-badge">👁️ OBSERVER</span>
+            <button id="btn-rep-playpause" class="hud-btn">⏸</button>
+            <div class="obs-speed-group">
+              <button class="obs-spd-btn" data-obs-spd="0.5">0.5×</button>
+              <button class="obs-spd-btn active" data-obs-spd="1">1×</button>
+              <button class="obs-spd-btn" data-obs-spd="2">2×</button>
+              <button class="obs-spd-btn" data-obs-spd="4">4×</button>
+              <button class="obs-spd-btn" data-obs-spd="8">8×</button>
+            </div>
+            <span id="obs-progress-label" class="mono-pill">00:00</span>
+            <label class="obs-pov-wrap">
+              <span>POV:</span>
+              <select id="obs-pov-select"></select>
+            </label>
+            <button id="btn-obs-take-command" class="hud-btn obs-takeover-btn hidden" title="Take full human command of this AI army right now!">🎮 TAKE COMMAND</button>
+          </div>
+
+          <!-- Strategic Battle Transcript & LLM Reasoning Drawer -->
+          <div id="transcript-drawer" class="transcript-drawer hidden">
+            <div class="dip-header">
+              <span>📜 BATTLE TRANSCRIPT &amp; LLM REASONING</span>
+              <div style="display:flex;gap:6px;">
+                <button id="btn-export-transcript-live" class="hud-btn" title="Download Markdown Battle Report">📝 .MD</button>
+                <button id="btn-close-transcript" class="hud-btn">✕</button>
+              </div>
+            </div>
+            <div class="tr-filter-bar">
+              <button class="tr-filter-btn active" data-tr-filter="all">ALL</button>
+              <button class="tr-filter-btn" data-tr-filter="llm_directive">🧠 LLM</button>
+              <button class="tr-filter-btn" data-tr-filter="diplomacy">🤝 DIPLOMACY</button>
+              <button class="tr-filter-btn" data-tr-filter="combat">⚔️ COMBAT</button>
+            </div>
+            <div id="transcript-list" class="tr-list"></div>
+          </div>
+
+          <!-- In-Game Diplomacy & Alliances Drawer -->
+          <div id="diplomacy-drawer" class="diplomacy-drawer hidden">
+            <div class="dip-header">
+              <span>🤝 DIPLOMACY &amp; ALLIANCES</span>
+              <button id="btn-close-diplomacy" class="hud-btn">✕</button>
+            </div>
+            <div id="diplomacy-rules-bar" class="dip-rules-bar"></div>
+            <div id="diplomacy-list" class="dip-list"></div>
+          </div>
+
+          <!-- Mobile / Tablet Touch Controls (hidden on desktop) -->
+          <div id="mobile-touch-bar" class="mobile-touch-bar">
+            <button id="btn-touch-build" class="touch-build-btn" title="Open Construction & Unit Build Menu">🏗️ BUILD</button>
+            <button id="btn-touch-army" title="Select all combat units">ARMY</button>
+            <button id="btn-touch-box" title="Toggle Box Select vs Pan">BOX</button>
+            <button id="btn-touch-hq" title="Jump to HQ">HQ</button>
+            <button id="btn-touch-tac" title="Toggle Formation & Stance Controls">TAC</button>
+            <button id="btn-touch-zoom-in" title="Zoom In">+</button>
+            <button id="btn-touch-zoom-out" title="Zoom Out">−</button>
+          </div>
+
+          <!-- Toast / Radio Ticker -->
+          <div id="radio-feed"></div>
+
+          <!-- Animated Commander Radio Portrait Alert (Scripted Mid-Mission Events!) -->
+          <div id="commander-alert" class="commander-alert hidden"></div>
+
+          <!-- Live Dual-Engine Performance Benchmark HUD (Toggle with F9 or FPS button) -->
+          <div id="perf-hud" class="perf-hud hidden"></div>
+
+          <!-- Floating Bottom-Left Tactical Formation & Stance Bar (Frees +68px in Right Sidebar!) -->
+          <div id="tactical-dock" class="tactical-dock">
+            <div class="formation-bar" title="Squad Formation (Hold Right-Click + Drag on map to aim facing!)">
+              <span class="form-lbl">FORM</span>
+              <button class="form-btn active" data-formation="line">LINE</button>
+              <button class="form-btn" data-formation="wedge">WEDGE</button>
+              <button class="form-btn" data-formation="column">COL</button>
+              <button class="form-btn" data-formation="box">BOX</button>
+            </div>
+            <div class="dock-sep"></div>
+            <div class="stance-bar" title="Selected Unit Stance: Aggressive (pursue) / Guard / Hold Ground">
+              <span class="form-lbl">STANCE</span>
+              <button class="stance-btn" data-stance="aggressive">AGGR</button>
+              <button class="stance-btn active" data-stance="guard">GUARD</button>
+              <button class="stance-btn" data-stance="hold">HOLD</button>
+            </div>
+            <div class="dock-sep"></div>
+            <button id="btn-defend-base" class="defend-btn" title="Rally combat army to defend base [B]">🛡️ DEF</button>
+          </div>
+
+          <!-- Guided Training Coach Card (Only shown in Training Mode!) -->
+          <div id="training-coach" class="training-coach hidden">
+            <div class="tc-header">
+              <span id="tc-badge" class="tc-badge">🎓 LESSON 1 / 6</span>
+              <div class="tc-actions">
+                <button id="btn-tc-skip" class="tc-mini-btn" title="Skip to next lesson">SKIP →</button>
+                <button id="btn-tc-dismiss" class="tc-mini-btn" title="Hide coach and practice freely">FREE PLAY</button>
+              </div>
+            </div>
+            <div class="tc-progress-track"><div id="tc-progress-fill" class="tc-progress-fill"></div></div>
+            <div id="tc-title" class="tc-title"></div>
+            <div id="tc-summary" class="tc-summary"></div>
+            <ul id="tc-tasks" class="tc-tasks"></ul>
+            <div id="tc-tip" class="tc-tip"></div>
+          </div>
+
+          <!-- Corps HQ Rear Support Drawer (Single-Player only — strictly disabled Online!) -->
+          <div id="cheat-drawer" class="hidden">
+            <div class="cheat-header">
+              <span>⭐ CORPS HQ — REAR COMMAND SUPPORT</span>
+              <button id="btn-close-cheats">✕</button>
+            </div>
+            <div class="cheat-subhead">ECONOMY &amp; TACTICAL SUPPORT</div>
+            <div class="cheat-actions">
+              <button data-cheat="money">💰 +$5,000 War Funds</button>
+              <button data-cheat="instant" id="cheat-btn-instant">⚡ Instant Build: OFF</button>
+              <button data-cheat="reveal" id="cheat-btn-reveal">🛰️ Reveal Map: OFF</button>
+              <button data-cheat="superweapon">⚡ Ready General Powers</button>
+            </div>
+            <div class="corps-combat-section">
+              <div class="cheat-subhead">AIR COVER &amp; CORPS RESERVES</div>
+              <button data-cheat="air-cover" class="corps-aircover-btn" title="Scramble friendly fighter jets to strike up to 6 actively attacking enemy units">✈️ Call Air Cover (Attacking Forces)</button>
+              <div class="corps-reinforce-row">
+                <button data-cheat="reinforce-armor" id="btn-corps-armor" title="Dispatch 6 mixed vehicles marching in formation from a distant safe sector (45–60s ETA)">🛡️ Armored Column (6 Vehicles)</button>
+                <button data-cheat="reinforce-infantry" id="btn-corps-infantry" title="Dispatch 10 mixed infantry troops marching in formation from a distant safe sector (45–60s ETA)">🪖 Infantry Company (10 Troops)</button>
+              </div>
+              <div id="corps-reinforce-status" class="corps-status-pill">✅ Reserves Ready — Marches in formation from safe rear sector (45–60s ETA)</div>
+            </div>
+          </div>
+
+          <!-- Victory / Defeat Modal -->
+          <div id="end-modal" class="overlay hidden">
+            <div class="end-panel end-panel-wide">
+              <h2 id="end-title">MISSION ACCOMPLISHED</h2>
+              <p id="end-desc"></p>
+              <div id="end-stats" class="end-stats"></div>
+              <div id="end-scorecard" class="end-scorecard hidden"></div>
+              <div class="end-replay-actions">
+                <button id="btn-watch-replay" class="hud-btn">▶ WATCH REPLAY</button>
+                <button id="btn-download-replay" class="hud-btn">⬇ SAVE REPLAY (.JSON)</button>
+                <button id="btn-download-transcript" class="hud-btn">📝 EXPORT TRANSCRIPT (.MD)</button>
+              </div>
+              <div class="end-buttons">
+                <button id="btn-next-mission" class="primary-btn">NEXT MISSION</button>
+                <button id="btn-restart-mission" class="hud-btn">RETRY</button>
+                <button id="btn-return-menu" class="hud-btn">MAIN MENU</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classic Red Alert Right Sidebar -->
+        <aside id="sidebar">
+          <div class="mobile-sidebar-header">
+            <span>BASE &amp; UNIT COMMAND</span>
+            <button id="btn-mobile-sidebar-close">✕ CLOSE</button>
+          </div>
+          <div class="sidebar-resources">
+            <div class="res-box credits-box">
+              <span class="res-label">CREDITS</span>
+              <span id="hud-credits" class="res-value">$10000</span>
+            </div>
+            <div class="res-box power-box">
+              <span class="res-label">POWER</span>
+              <span id="hud-power" class="res-value">100 / 100</span>
+            </div>
+          </div>
+
+          <!-- Minimap -->
+          <div class="minimap-wrap">
+            <canvas id="minimap-canvas" width="220" height="165"></canvas>
+            <div id="radar-offline" class="radar-offline hidden">LOW POWER // RADAR OFFLINE</div>
+          </div>
+
+          <!-- Tactical Command Buttons -->
+          <div class="sidebar-tools">
+            <button id="btn-repair-mode" class="tool-btn" title="Repair a damaged structure">REPAIR</button>
+            <button id="btn-sell-mode" class="tool-btn" title="Sell structure for 50% refund">SELL</button>
+            <button id="btn-airstrike" class="tool-btn strike-btn" title="Call Faction Airstrike / Support">STRIKE</button>
+          </div>
+
+          <!-- General Powers Bar (Recon Plane / Elite Paradrop / Tactical Smoke Screen) -->
+          <div class="powers-bar" title="General Powers (Hotkeys: R = Recon, V = Paradrop, C = Smoke)">
+            <button id="btn-power-recon" class="power-btn" title="Recon Spy Plane [R] — Reveals enemy territory">RECON</button>
+            <button id="btn-power-paradrop" class="power-btn" title="Elite Paradrop [V] — Drops 1 Commando, 1 RPG Trooper &amp; 2 Veteran Riflemen">DROP</button>
+            <button id="btn-power-smoke" class="power-btn" title="Tactical Smoke Screen [C] — -35% incoming damage">SMOKE</button>
+          </div>
+
+          <!-- Build Category Tabs -->
+          <div class="build-tabs">
+            <button class="build-tab active" data-build-tab="structures">BASE</button>
+            <button class="build-tab" data-build-tab="defense">DEF</button>
+            <button class="build-tab" data-build-tab="infantry">INF</button>
+            <button class="build-tab" data-build-tab="vehicles">VEH</button>
+          </div>
+
+          <!-- Build Queue Grid -->
+          <div id="build-grid" class="build-grid"></div>
+
+          <!-- Selected Unit / Building Info + Upgrade Button -->
+          <div id="selection-panel" class="selection-panel">
+            <div class="sel-empty">Select units or structures to command.</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+  </body>
+</html>

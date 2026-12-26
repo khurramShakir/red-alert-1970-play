@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <!-- Classic 1960s/70s Afghanistan tricolor (Black, Red, Green) with golden emblem -->
+  <rect width="300" height="600" fill="#000000"/>
+  <rect x="300" width="300" height="600" fill="#BF0000"/>
+  <rect x="600" width="300" height="600" fill="#007A36"/>
+  <g transform="translate(450, 300)" fill="none" stroke="#F8FAFC" stroke-width="10">
+    <circle r="92"/>
+    <path d="M-45,35 L-45,-10 Q0,-60 45,-10 L45,35 Z" fill="#F8FAFC" stroke="none" opacity="0.9"/>
+    <rect x="-55" y="38" width="110" height="14" fill="#F8FAFC" stroke="none"/>
+  </g>
+</svg>
