@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-Xn_S8qqX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-vhy6Guiw.css">
+    <script type="module" crossorigin src="./assets/index-BMG568K0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D9p9wD-A.css">
   </head>
   <body>
     <div id="app">
@@ -47,7 +47,7 @@
           </div>
 
           <div class="menu-tabs">
-            <button class="tab-btn active" data-menu-tab="campaign">CAMPAIGN (9 MISSIONS • 1965 &amp; 1971)</button>
+            <button class="tab-btn active" data-menu-tab="campaign">CAMPAIGN (9 MISSIONS)</button>
             <button class="tab-btn training-tab-btn" data-menu-tab="training">🎓 TRAINING</button>
             <button class="tab-btn" data-menu-tab="skirmish">SKIRMISH (OFFLINE)</button>
             <button class="tab-btn" data-menu-tab="multiplayer">🌐 MULTIPLAYER (ONLINE)</button>
@@ -56,25 +56,30 @@
 
           <div id="menu-tab-campaign" class="menu-tab-content active">
             <div class="campaign-toolbar">
-              <div class="camp-view-toggle">
-                <button class="view-btn active" data-camp-view="map">🗺️ THEATER MAP (CLICK PIN TO PLAY)</button>
-                <button class="view-btn" data-camp-view="cards">📋 ALL 9 MISSIONS</button>
+              <div class="camp-toolbar-group">
+                <div class="camp-view-toggle">
+                  <button class="view-btn active" data-camp-view="map">🗺️ THEATER MAP</button>
+                  <button class="view-btn" data-camp-view="cards">📋 ALL 9 MISSIONS</button>
+                </div>
+                <span class="camp-toolbar-sep" aria-hidden="true"></span>
+                <div class="camp-diff-picker" title="Choose difficulty for all Campaign missions (Easy = 3-min peace, Harvester safe, slower AI)">
+                  <span class="diff-lbl">LEVEL:</span>
+                  <button class="cdiff-btn active" data-camp-diff="easy">EASY</button>
+                  <button class="cdiff-btn" data-camp-diff="normal">NORMAL</button>
+                  <button class="cdiff-btn" data-camp-diff="hard">HARD</button>
+                </div>
               </div>
-              <div class="camp-diff-picker" title="Choose difficulty for all Campaign missions (Easy = 3-min peace, Harvester safe, slower AI)">
-                <span class="diff-lbl">LEVEL:</span>
-                <button class="cdiff-btn active" data-camp-diff="easy">EASY</button>
-                <button class="cdiff-btn" data-camp-diff="normal">NORMAL</button>
-                <button class="cdiff-btn" data-camp-diff="hard">HARD</button>
+              <div class="camp-toolbar-group">
+                <label class="play-as-main-toggle" title="Command every operation using your chosen Main Country's unique buildings, camo & weapons!">
+                  <input type="checkbox" id="chk-play-as-main" checked />
+                  <span id="lbl-play-as-main">Command All Ops as PAKISTAN</span>
+                </label>
+                <label class="play-as-main-toggle corps-toggle-lbl" title="Enable ⭐ Corps HQ Rear Support (War Funds, Air Cover, Reinforcements). Disabled in Online Multiplayer.">
+                  <input type="checkbox" id="chk-campaign-corps-hq" checked />
+                  <span>⭐ Corps HQ Support</span>
+                </label>
+                <button id="btn-resume-save" class="resume-save-btn hidden">▶ RESUME SAVED BATTLE</button>
               </div>
-              <label class="play-as-main-toggle" title="Command every operation using your chosen Main Country's unique buildings, camo & weapons!">
-                <input type="checkbox" id="chk-play-as-main" checked />
-                <span id="lbl-play-as-main">Command All Ops as PAKISTAN</span>
-              </label>
-              <label class="play-as-main-toggle corps-toggle-lbl" title="Enable ⭐ Corps HQ Rear Support (War Funds, Air Cover, Reinforcements). Disabled in Online Multiplayer.">
-                <input type="checkbox" id="chk-campaign-corps-hq" checked />
-                <span>⭐ Corps HQ Support</span>
-              </label>
-              <button id="btn-resume-save" class="resume-save-btn hidden">▶ RESUME SAVED BATTLE</button>
             </div>
             <div id="theater-map-view" class="theater-map-layout">
               <div id="theater-map-board" class="theater-map-board">
@@ -157,7 +162,10 @@
                 <div class="syllabus-card"><b>6. Combined-Arms Assault</b><span>Formations, Attack-Move, Alliances overview &amp; Final Exercise</span></div>
               </div>
 
-              <button id="btn-start-training" class="primary-btn training-launch-btn">🎓 LAUNCH GUIDED TRAINING</button>
+              <div class="menu-action-bar">
+                <span class="menu-launch-summary">🎓 6 Interactive Lessons • Calm Sparring AI • ⭐ Corps HQ Ready</span>
+                <button id="btn-start-training" class="primary-btn menu-launch-btn training-launch-btn">🎓 LAUNCH GUIDED TRAINING</button>
+              </div>
             </div>
           </div>
 
@@ -265,7 +273,10 @@
                   </select>
                 </div>
               </div>
-              <button id="btn-start-skirmish" class="primary-btn">DEPLOY TO BATTLEFIELD</button>
+              <div class="menu-action-bar">
+                <span id="skirmish-launch-summary" class="menu-launch-summary">⚔️ 2P • PUNJAB PLAINS (LARGE) • 2m PEACE • $10,000 • CORPS HQ ON</span>
+                <button id="btn-start-skirmish" class="primary-btn menu-launch-btn">🚀 DEPLOY TO BATTLEFIELD</button>
+              </div>
             </div>
           </div>
 
@@ -489,14 +500,14 @@
                 </ul>
               </div>
               <div class="ctrl-box">
-                <h3>FIELD MANUAL &amp; CORPS HQ</h3>
+                <h3>FIELD MANUAL &amp; CO-OP COMMAND</h3>
                 <ul>
-                  <li><b>Combat Counters:</b> Riflemen beat Infantry • RPGs beat Tanks • Tanks crush Riflemen • Artillery shells Defenses.</li>
-                  <li><b>Harvesters:</b> Only selected when clicked alone — box-selecting your army never pulls Harvesters into battle.</li>
-                  <li><b>Combat Engineer:</b> Yellow hard-hat specialist repairs damaged buildings and captures neutral Oil Derricks.</li>
-                  <li><b>Outward Defenses:</b> Placed Bunkers, Pillboxes &amp; Turrets automatically aim outward away from your HQ.</li>
-                  <li><b>Alliances (3–6P &amp; Online):</b> Open <b>🤝 ALLY</b> to propose treaties, share vision, or revoke with a truce countdown.</li>
-                  <li><b>⭐ Corps HQ Support [F8 / `]:</b> Rear Command console (War Funds, Instant Build, Reveal Map, Ready Powers, <b>Air Cover</b> on attackers, &amp; marching <b>Reinforcement Columns</b>). Enabled by default in Single-Player; <b>always disabled in Online Multiplayer</b>.</li>
+                  <li><b>Combat Counters</b> Riflemen beat Infantry • RPGs beat Tanks • Tanks crush Riflemen • Artillery shells Defenses.</li>
+                  <li><b>Harvesters</b> Only selected when clicked alone — box-selecting your army never pulls Harvesters into battle.</li>
+                  <li><b>Combat Engineer</b> Yellow hard-hat specialist repairs damaged buildings and captures neutral Oil Derricks.</li>
+                  <li><b>Alliances &amp; Co-Op AI</b> Open <b>🤝 ALLY</b> to propose treaties, ping <b>⚔️ Attack / 🛡️ Defend / 💰 Funds</b>, or click any AI ally squad to <b>🎮 Borrow</b>.</li>
+                  <li><b>Human Ally Lend</b> Select your combat squad → <b>📤 LEND TO [ALLY]</b> for zero-tug-of-war delegation (<b>↩ RECALL</b> anytime).</li>
+                  <li><b>⭐ Corps HQ [F8 / `]</b> Single-player Rear Command (War Funds, Air Cover, marching Reserve Columns) — <b>always disabled Online</b>.</li>
                 </ul>
               </div>
             </div>
